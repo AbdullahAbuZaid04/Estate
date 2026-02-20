@@ -65,7 +65,7 @@ function App() {
         className="min-h-screen bg-cover bg-center flex flex-col relative"
       >
         <nav className="flex items-center justify-between px-6 md:px-16 py-6 w-full absolute top-0 z-50">
-          <img src={logo} alt="Logo" loading="lazy" className="w-28 md:w-32" />
+          <img src={logo} alt="Estate Logo" loading="lazy" className="w-28 md:w-32" />
           {/* Desktop Links */}
           <ul className="hidden md:flex gap-8 text-white font-medium">
             <li><a href="#home" className="hover:text-blue-400 transition">Home</a></li>
@@ -79,7 +79,7 @@ function App() {
           </button>
 
           {/* Mobile Menu Icon */}
-          <button onClick={() => setShowNav(true)} className="md:hidden flex flex-col gap-1.5 p-2">
+          <button onClick={() => setShowNav(true)} aria-label="Open Menu" className="md:hidden flex flex-col gap-1.5 p-2">
             <span className="w-8 h-0.5 bg-white"></span>
             <span className="w-8 h-0.5 bg-white"></span>
             <span className="w-8 h-0.5 bg-white"></span>
@@ -88,7 +88,7 @@ function App() {
 
         {/* Mobile Navigation Overlay */}
         <div className={`fixed inset-0 bg-white z-[60] flex flex-col items-center justify-center transition-transform duration-500 ${showNav ? 'translate-x-0' : 'translate-x-full'}`}>
-          <button onClick={() => setShowNav(false)} className="absolute top-8 right-8 text-5xl text-gray-800">&times;</button>
+          <button onClick={() => setShowNav(false)} aria-label="Close Menu" className="absolute top-8 right-8 text-5xl text-gray-800">&times;</button>
           <ul className="flex flex-col gap-8 text-2xl font-bold text-gray-900">
             <li><a onClick={() => setShowNav(false)} href="#home">Home</a></li>
             <li><a onClick={() => setShowNav(false)} href="#about">About</a></li>
@@ -128,7 +128,7 @@ function App() {
             transition={{ duration: 1, delay: 0.7 }}
             viewport={{ once: true }}
             className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 mt-12">
-            <img src={about} alt="About Us" loading="lazy" className="w-full max-w-md" />
+            <img src={about} alt="Modern building architecture" loading="lazy" className="w-full max-w-md" />
             <div className="flex flex-col items-center md:items-start text-center md:text-left">
               <div className="grid grid-cols-2 gap-8 w-full">
                 <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">10+</span><span className="text-gray-500">Years of Excellence</span></div>
@@ -218,7 +218,7 @@ function App() {
       <footer className="bg-slate-900 text-white py-16 px-6 md:px-20">
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-gray-700 pb-12">
           <div className="flex flex-col gap-6">
-            <img src={logoFooter} alt="Footer Logo" loading="lazy" className="w-32" />
+            <img src={logoFooter} alt="Estate Logo" loading="lazy" className="w-32" />
             <p className="text-gray-400 text-sm leading-relaxed">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard.</p>
           </div>
           <div>
