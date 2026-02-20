@@ -11,7 +11,7 @@ export default function TestimonialsCard({image,name,job,star,description,index}
         transition={{duration:0.8, delay:index * 0.5+0.5}}
         viewport={{once:true}}
         className="flex flex-col items-center justify-center gap-3 w-[350px] rounded-sm shadow-lg border border-gray-200 p-6">
-            <img src={image} alt="person"/>
+            <img src={image} alt="person" loading="lazy"/>
             <p className='text-xl font-bold'>{name}</p>
             <p className='text-gray-500'>{job}</p>
             <div className="flex gap-1">

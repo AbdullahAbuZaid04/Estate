@@ -1,25 +1,27 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion } from "framer-motion"
 
 // Imports Assets
-import logo from "./assets/logo.svg";
-import hero from "./assets/header_img.png";
-import about from "./assets/brand_img.png";
-import project1 from "./assets/project_img_1.jpg";
-import project2 from "./assets/project_img_2.jpg";
-import project3 from "./assets/project_img_3.jpg";
-import project4 from "./assets/project_img_4.jpg";
-import project5 from "./assets/project_img_5.jpg";
-import project6 from "./assets/project_img_6.jpg";
-import testimonial1 from "./assets/profile_img_1.png";
-import testimonial2 from "./assets/profile_img_2.png";
-import testimonial3 from "./assets/profile_img_3.png";
-import logoFooter from "./assets/logo_dark.svg";
+import logo from "./assets/logo.webp";
+import hero from "./assets/header_img.webp";
+import about from "./assets/brand_img.webp";
+import project1 from "./assets/project_img_1.webp";
+import project2 from "./assets/project_img_2.webp";
+import project3 from "./assets/project_img_3.webp";
+import project4 from "./assets/project_img_4.webp";
+import project5 from "./assets/project_img_5.webp";
+import project6 from "./assets/project_img_6.webp";
+import testimonial1 from "./assets/profile_img_1.webp";
+import testimonial2 from "./assets/profile_img_2.webp";
+import testimonial3 from "./assets/profile_img_3.webp";
+import logoFooter from "./assets/logo_dark.webp";
 
 // Imports Components
-import Title from "./components/Title";
-import ProjectsCard from "./components/ProjectsCard";
-import TestimonialsCard from "./components/TestimonialsCard";
+const Title = lazy(() => import("./components/Title"))
+const ProjectsCard = lazy(() => import("./components/ProjectsCard"))
+const TestimonialsCard = lazy(() => import("./components/TestimonialsCard"))
+
+const Loader = () => <div className="w-10 h-10 rounded-full border-4 border-gray-200 border-t-blue-600 animate-spin"></div>;
 
 function App() {
   const [showNav, setShowNav] = useState(false);
@@ -63,8 +65,7 @@ function App() {
         className="min-h-screen bg-cover bg-center flex flex-col relative"
       >
         <nav className="flex items-center justify-between px-6 md:px-16 py-6 w-full absolute top-0 z-50">
-          <img src={logo} alt="Logo" className="w-28 md:w-32" />
-
+          <img src={logo} alt="Logo" loading="lazy" className="w-28 md:w-32" />
           {/* Desktop Links */}
           <ul className="hidden md:flex gap-8 text-white font-medium">
             <li><a href="#home" className="hover:text-blue-400 transition">Home</a></li>
@@ -116,50 +117,53 @@ function App() {
         </motion.div>
       </section>
 
-      {/* 2. About Section */}
-      <section id="about" className="container mx-auto py-20 px-6 md:px-20">
-        <Title title="About" subtitle="Our Brand" description="Passionate About Properties, Dedicated to Your Vision" />
-        <motion.div
-          initial={{ opacity: 0, x: 100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.7 }}
-          viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 mt-12">
-          <img src={about} alt="About Us" className="w-full max-w-md" />
-          <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="grid grid-cols-2 gap-8 w-full">
-              <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">10+</span><span className="text-gray-500">Years of Excellence</span></div>
-              <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">12+</span><span className="text-gray-500">Projects Completed</span></div>
-              <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">20+</span><span className="text-gray-500">Mn. Sq. Ft. Delivered</span></div>
-              <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">25+</span><span className="text-gray-500">Ongoing Projects</span></div>
+      <Suspense fallback={<Loader />}>
+
+        {/* 2. About Section */}
+        <section id="about" className="container mx-auto py-20 px-6 md:px-20">
+          <Title title="About" subtitle="Our Brand" description="Passionate About Properties, Dedicated to Your Vision" />
+          <motion.div
+            initial={{ opacity: 0, x: 100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.7 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 mt-12">
+            <img src={about} alt="About Us" loading="lazy" className="w-full max-w-md" />
+            <div className="flex flex-col items-center md:items-start text-center md:text-left">
+              <div className="grid grid-cols-2 gap-8 w-full">
+                <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">10+</span><span className="text-gray-500">Years of Excellence</span></div>
+                <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">12+</span><span className="text-gray-500">Projects Completed</span></div>
+                <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">20+</span><span className="text-gray-500">Mn. Sq. Ft. Delivered</span></div>
+                <div className="flex flex-col"><span className="text-4xl font-bold text-gray-800">25+</span><span className="text-gray-500">Ongoing Projects</span></div>
+              </div>
+              <p className="max-w-lg text-gray-600 mt-10 leading-relaxed">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat quae accusamus odio, explicabo consectetur ipsam veniam? Sunt illo sed soluta!
+              </p>
+              <button className="mt-8 bg-blue-600 text-white px-10 py-3 rounded hover:bg-blue-700 transition shadow-lg">Learn More</button>
             </div>
-            <p className="max-w-lg text-gray-600 mt-10 leading-relaxed">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat quae accusamus odio, explicabo consectetur ipsam veniam? Sunt illo sed soluta!
-            </p>
-            <button className="mt-8 bg-blue-600 text-white px-10 py-3 rounded hover:bg-blue-700 transition shadow-lg">Learn More</button>
+          </motion.div>
+        </section>
+
+        {/* 3. Projects Section */}
+        <section id="projects" className="container mx-auto py-20 px-6 md:px-20 bg-gray-50">
+          <Title title="Projects" subtitle="Completed" description="Crafting Spaces, Building Legacies - Explore Our Portfolio" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 mt-16 place-items-center">
+            {Projects.map((project, index) => (
+              <ProjectsCard key={index} {...project} index={index} />
+            ))}
           </div>
-        </motion.div>
-      </section>
+        </section>
 
-      {/* 3. Projects Section */}
-      <section id="projects" className="container mx-auto py-20 px-6 md:px-20 bg-gray-50">
-        <Title title="Projects" subtitle="Completed" description="Crafting Spaces, Building Legacies - Explore Our Portfolio" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 mt-16 place-items-center">
-          {Projects.map((project, index) => (
-            <ProjectsCard key={index} {...project} index={index} />
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Testimonials Section */}
-      <section id="testimonials" className="container mx-auto py-20 px-6 md:px-20">
-        <Title title="Customer" subtitle="Testimonials" description="Real Stories from Those Who Found Home with Us" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16 place-items-center">
-          {Testimonials.map((testimonial, index) => (
-            <TestimonialsCard key={index} {...testimonial} index={index} />
-          ))}
-        </div>
-      </section>
+        {/* 4. Testimonials Section */}
+        <section id="testimonials" className="container mx-auto py-20 px-6 md:px-20">
+          <Title title="Customer" subtitle="Testimonials" description="Real Stories from Those Who Found Home with Us" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16 place-items-center">
+            {Testimonials.map((testimonial, index) => (
+              <TestimonialsCard key={index} {...testimonial} index={index} />
+            ))}
+          </div>
+        </section>
+      </Suspense>
 
       {/* 5. Contact Section */}
       <section id="contact" className="container mx-auto py-20 px-6 md:px-20 bg-gray-50">
@@ -214,7 +218,7 @@ function App() {
       <footer className="bg-slate-900 text-white py-16 px-6 md:px-20">
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-gray-700 pb-12">
           <div className="flex flex-col gap-6">
-            <img src={logoFooter} alt="Footer Logo" className="w-32" />
+            <img src={logoFooter} alt="Footer Logo" loading="lazy" className="w-32" />
             <p className="text-gray-400 text-sm leading-relaxed">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard.</p>
           </div>
           <div>
