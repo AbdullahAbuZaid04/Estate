@@ -223,7 +223,7 @@ function App() {
               <li><a href="#home" className="hover:text-white transition">Home</a></li>
               <li><a href="#about" className="hover:text-white transition">About us</a></li>
               <li><a href="#contact" className="hover:text-white transition">Contact us</a></li>
-              <li><a href="#" className="hover:text-white transition">Privacy policy</a></li>
+              <li><a href="#privacy" className="hover:text-white transition">Privacy policy</a></li>
             </ul>
           </div>
           <div>
