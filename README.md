@@ -18,7 +18,7 @@
 1. تحميل المشروع:
 
 ```bash
-git clone https://github.com/AbdullahAbuZaid04/Estate.git
+git clone https://github.com/abdullahmabuzaid/Estate.git
 ```
 
 2. تثبيت المكتبات:
